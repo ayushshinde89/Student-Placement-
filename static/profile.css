@@ -1,0 +1,25 @@
+body{
+    background:#f4f7fc;
+}
+
+.card{
+    border-radius:15px;
+}
+
+.card-header{
+    border-radius:15px 15px 0 0;
+}
+
+img{
+    height:150px;
+    width:150px;
+    object-fit:cover;
+}
+
+p{
+    font-size:17px;
+}
+
+.btn{
+    margin:5px;
+}
