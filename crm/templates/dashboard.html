@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="stats">
+  {{ m.stat('Total leads', d.total_leads) }}
+  {{ m.stat("Today's enquiries", d.todays_enquiries, 'blue') }}
+  {{ m.stat("Today's follow-ups", d.todays_followups, 'amber') }}
+  {{ m.stat('Missed follow-ups', d.missed_followups, 'red') }}
+  {{ m.stat('Pending leads', d.pending_leads, 'amber') }}
+  {{ m.stat('Admissions done', d.admissions_done, 'green') }}
+  {{ m.stat('Total calls made', d.calls_made, 'blue') }}
+</section>
+<div class="split">
+  <section class="card">
+    <div class="card-head"><h3>Due today and missed</h3></div>
+    {% if due %}<div class="table-wrap"><table><thead><tr><th>Student</th><th>Due</th><th>Mode</th><th>State</th></tr></thead><tbody>
+    {% for f in due %}<tr><td><a href="{{ url_for('lead', lead_id=f.lead_id) }}"><b>{{ f.name }}</b></a><div class="muted">{{ f.mobile }} · {{ f.course or '-' }}</div></td><td>{{ f.due_at|dt }}</td><td>{{ f.mode }}</td><td>{{ m.badge('Missed' if f.due_at < now else 'Pending') }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p class="muted">Nothing due. </p>{% endif %}
+  </section>
+  <section class="card">
+    <div class="card-head"><h3>Lead pipeline</h3></div>
+    {% for s in STAGES %}{% set n = stages.get(s, 0) %}
+    <div class="bar-row"><div><span>{{ s }}</span><b>{{ n }}</b></div><div class="bar"><span style="width:{{ n * 100 / d.total_leads if d.total_leads else 0 }}%"></span></div></div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

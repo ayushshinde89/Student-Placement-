@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Bulk upload{% endblock %}
+{% block content %}
+{% if result %}
+<section class="stats">{{ m.stat('Rows', result.total) }}{{ m.stat('Uploaded', result.added, 'green') }}{{ m.stat('Duplicates skipped', result.duplicate, 'amber') }}{{ m.stat('Invalid rows', result.errors|length, 'red') }}</section>
+{% if result.errors %}<section class="card">{% for e in result.errors %}<div>{{ e }}</div>{% endfor %}</section>{% endif %}
+{% endif %}
+<section class="card">
+  <p style="margin-bottom:12px">CSV columns: <b>name, mobile, email, course, city, source</b>. Name and mobile are required. New leads are shared round-robin.</p>
+  <form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf() }}">
+    <input type="file" name="file" accept=".csv" required><br><br><button class="btn btn-primary">Upload leads</button></form>
+</section>
+{% endblock %}

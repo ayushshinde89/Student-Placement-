@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Team{% endblock %}
+{% block content %}
+<section class="card"><p class="muted" style="margin-bottom:12px">Marking someone unavailable moves their open leads to available counsellors.</p>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Available</th><th></th></tr></thead><tbody>
+{% for u in staff %}<tr><td><b>{{ u.name }}</b></td><td>{{ u.role }}</td><td>{{ 'Yes' if u.available else 'No' }}</td><td><form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="user_id" value="{{ u.id }}"><button class="btn btn-ghost btn-sm">{{ 'Mark unavailable' if u.available else 'Mark available' }}</button></form></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Leads{% endblock %}
+{% block content %}
+{% set a = request.args %}
+<form class="card filters">
+  <input name="name" placeholder="Name" value="{{ a.name }}">
+  <input name="mobile" placeholder="Mobile number" value="{{ a.mobile }}">
+  <input name="course" placeholder="Course" value="{{ a.course }}">
+  <input name="city" placeholder="City" value="{{ a.city }}">
+  <select name="status"><option value="">All open statuses</option>{% for s in STAGES %}<option {{ 'selected' if a.status == s }}>{{ s }}</option>{% endfor %}</select>
+  <select name="source"><option value="">All sources</option>{% for s in SOURCES %}<option {{ 'selected' if a.source == s }}>{{ s }}</option>{% endfor %}</select>
+  {% if is_manager() %}<select name="counsellor"><option value="">All counsellors</option>{% for u in staff %}<option value="{{ u.id }}" {{ 'selected' if a.counsellor == u.id|string }}>{{ u.name }}</option>{% endfor %}</select>{% endif %}
+  <label>From<input type="date" name="from" value="{{ a['from'] }}"></label>
+  <label>To<input type="date" name="to" value="{{ a.to }}"></label>
+  <button class="btn btn-primary">Search</button>
+  <a class="btn btn-ghost" href="{{ url_for('leads') }}">Clear</a>
+</form>
+<section class="card">
+  <div class="card-head"><h3>{{ leads|length }} lead(s)</h3><a class="btn btn-soft" href="{{ url_for('new_lead') }}">Add enquiry</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Course</th><th>City</th><th>Source</th><th>Counsellor</th><th>Status</th></tr></thead><tbody>
+  {% for l in leads %}<tr><td><a href="{{ url_for('lead', lead_id=l.id) }}"><b>{{ l.name }}</b></a></td><td>{{ l.mobile }}</td><td>{{ l.course or '-' }}</td><td>{{ l.city or '-' }}</td><td>{{ l.source }}</td><td>{{ l.counsellor or 'Unassigned' }}</td><td>{{ m.badge(l.status) }}</td></tr>
+  {% else %}<tr><td colspan="7" class="muted">No leads found.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

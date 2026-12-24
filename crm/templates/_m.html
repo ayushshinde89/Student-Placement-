@@ -1,0 +1,2 @@
+{% macro badge(s) %}<span class="badge {{ 'green' if s in ['Admission Confirmed','Fees Paid','Student Enrolled','Completed'] else 'red' if s in ['Not Interested','Cancelled','Missed'] else 'amber' if s in ['Demo Scheduled','Follow-up','Pending','Rescheduled'] else '' }}">{{ s }}</span>{% endmacro %}
+{% macro stat(label, value, color='') %}<div class="card stat"><span class="tile {{ color }}">{{ label[:1] }}</span><span><span class="num" style="display:block">{{ value }}</span><span class="muted">{{ label }}</span></span></div>{% endmacro %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · Lead CRM</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+{% if session.uid %}
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><span class="logo-mark">L</span> Lead CRM</div>
+    <div class="side-label">{{ session.role }} menu</div>
+    {% set links = [('dashboard','Dashboard'),('leads','Leads'),('new_lead','Add enquiry'),('students','Students'),('alerts','Notifications')] %}
+    {% if is_manager() %}{% set links = links + [('upload','Bulk upload'),('reports','Reports'),('team','Team')] %}{% endif %}
+    {% for endpoint, label in links %}
+    <a class="nav {{ 'on' if request.endpoint == endpoint }}" href="{{ url_for(endpoint) }}">{{ label }}{% if endpoint == 'alerts' and alert_count %} <span class="badge red">{{ alert_count }}</span>{% endif %}</a>
+    {% endfor %}
+    <a class="nav logout" href="{{ url_for('logout') }}">Logout</a>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="who"><button type="button" class="btn btn-ghost btn-sm menu-btn">☰</button><h1>{{ self.title() }}</h1></div>
+      <div class="who"><span class="name">{{ session.name }}</span><span class="avatar">{{ session.name[:1] }}</span></div>
+    </header>
+    <main class="content">
+{% endif %}
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<div class="alert alert-{{ category }}"><span>{{ message }}</span><button type="button" data-dismiss>&times;</button></div>
+{% endfor %}
+{% block content %}{% endblock %}
+{% if session.uid %}</main></div></div>{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

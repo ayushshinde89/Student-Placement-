@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<section class="card">
+{% for n in items %}<a class="job" href="{{ url_for('lead', lead_id=n.lead_id) }}"><div class="job-body"><div class="job-top"><b style="color:var(--ink)">{{ n.text }}</b><span class="badge {{ 'red' if n.kind == 'Overdue follow-up' else 'amber' }}">{{ n.kind }}</span></div>{% if n.when %}<span class="muted">{{ n.when|dt }}</span>{% endif %}</div></a>
+{% else %}<p class="muted">No reminders right now.</p>{% endfor %}
+</section>
+{% endblock %}

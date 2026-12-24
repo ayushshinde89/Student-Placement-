@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Reports{% endblock %}
+{% macro table(title, rows, calls=false) %}
+<section class="card"><div class="card-head"><h3>{{ title }}</h3></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Leads</th><th>Admissions</th><th>Conversion</th>{% if calls %}<th>Calls</th>{% endif %}</tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.label }}</td><td>{{ r.leads }}</td><td>{{ r.admissions }}</td><td>{{ (r.admissions * 100 / r.leads)|round(1) if r.leads else 0 }}%</td>{% if calls %}<td>{{ r.calls }}</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div></section>
+{% endmacro %}
+{% block content %}
+<section class="stats">{{ m.stat('Total leads', total) }}{{ m.stat('Admissions', done, 'green') }}{{ m.stat('Conversion', rate|string + '%', 'blue') }}{{ m.stat('Pending follow-ups', pending, 'amber') }}{{ m.stat('Lost leads', lost|length, 'red') }}</section>
+{{ table('Counsellor performance', performance, true) }}
+{{ table('Source-wise enquiries', source) }}
+{{ table('Course-wise enquiries', course) }}
+<section class="card"><div class="card-head"><h3>Daily enquiries (last 14 active days)</h3></div>
+{% set top = daily|map(attribute='n')|max if daily else 1 %}{% for d in daily %}<div class="bar-row"><div><span>{{ d.day|dt }}</span><b>{{ d.n }}</b></div><div class="bar"><span style="width:{{ d.n * 100 / top }}%"></span></div></div>{% endfor %}</section>
+<section class="card"><div class="card-head"><h3>Lost leads</h3></div>{% for l in lost %}<p><a href="{{ url_for('lead', lead_id=l.id) }}">{{ l.name }}</a> · {{ l.lost_reason }}</p>{% else %}<p class="muted">None.</p>{% endfor %}</section>
+{% endblock %}
