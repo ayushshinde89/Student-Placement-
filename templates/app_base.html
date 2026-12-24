@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block body %}
+{% if session.get('admin_id') %}
+  {% set role = 'Admin' %}{% set who = session.get('admin_username') or 'Admin' %}
+  {% set links = [('admin_dashboard','','home','Overview'), ('admin_applications','','file','Applications'), ('admin_dashboard','#companies','building','Companies'), ('admin_dashboard','#students','users','Students')] %}
+{% elif session.get('company_id') %}
+  {% set role = 'Company' %}{% set who = session.get('company_name') or 'Company' %}
+  {% set links = [('company_dashboard','','home','Overview'), ('company_dashboard','#post','plus','Post a job'), ('company_dashboard','#jobs','briefcase','Your jobs'), ('company_dashboard','#applicants','users','Applicants')] %}
+{% else %}
+  {% set role = 'Student' %}{% set who = session.get('student_name') or 'Student' %}
+  {% set links = [('dashboard','','home','Dashboard'), ('companies','','building','Companies'), ('applications','','file','My applications'), ('selected_companies','','check','Selected'), ('rejected_companies','','x','Rejected'), ('profile','','user','Profile')] %}
+{% endif %}
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><span class="logo-mark">{{ ui.icon('cap') }}</span> Placement Portal</div>
+    <div class="side-label">{{ role }} menu</div>
+    {% for endpoint, anchor, ic, label in links %}
+      <a class="nav {{ 'on' if request.endpoint == endpoint and not anchor }}" href="{{ url_for(endpoint) }}{{ anchor }}">{{ ui.icon(ic) }} {{ label }}</a>
+    {% endfor %}
+    {% if role == 'Admin' %}<a class="nav" href="/crm/">{{ ui.icon('send') }} Lead CRM</a>{% endif %}
+    <a class="nav logout" href="{{ url_for('logout') }}">{{ ui.icon('logout') }} Logout</a>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="who">
+        <button type="button" class="btn btn-ghost btn-sm menu-btn" aria-label="Open menu">{{ ui.icon('menu') }}</button>
+        <h1>{% block heading %}{% endblock %}</h1>
+      </div>
+      <div class="who"><span class="name">{{ who }}</span><span class="avatar">{{ who[:1] }}</span></div>
+    </header>
+    <main class="content">
+      {{ ui.flashes() }}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

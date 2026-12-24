@@ -1,0 +1,8 @@
+{% extends "app_base.html" %}
+{% block title %}Rejected applications{% endblock %}
+{% block heading %}Rejected applications{% endblock %}
+{% block content %}
+<p class="muted">Applications that were not selected.</p>
+{% set color, empty_icon, empty_title, empty_text = 'red', 'file', 'Nothing here', "You don't have any rejected applications." %}
+{% include "_results.html" %}
+{% endblock %}

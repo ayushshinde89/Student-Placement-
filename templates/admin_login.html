@@ -1,0 +1,12 @@
+{% extends "auth_base.html" %}
+{% block title %}Admin login{% endblock %}
+{% block pitch %}Run campus placements from one place.{% endblock %}
+{% block points %}<li>{{ ui.icon('check') }} Students and companies at a glance</li><li>{{ ui.icon('check') }} Review every application</li>{% endblock %}
+{% block form %}
+<div><h1>Admin login</h1><p class="muted">Student placement administration.</p></div>
+<form class="form" method="post">
+  <div class="field"><label>Username</label><input name="username" required autofocus></div>
+  <div class="field"><label>Password</label><div class="pw"><input type="password" name="password" required><button type="button" data-toggle-pw>Show</button></div></div>
+  <button class="btn btn-primary btn-lg full">Log in as admin</button>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "auth_base.html" %}
+{% block title %}Student registration{% endblock %}
+{% block width %}wide{% endblock %}
+{% block pitch %}Create one profile. Apply everywhere.{% endblock %}
+{% block points %}<li>{{ ui.icon('check') }} Add your academics and skills</li><li>{{ ui.icon('check') }} Upload your resume</li><li>{{ ui.icon('check') }} Apply to eligible jobs</li>{% endblock %}
+{% block form %}
+{% set f = request.form %}
+<div><h1>Student registration</h1><p class="muted">Create your placement portal account.</p></div>
+<form class="form" method="post" action="{{ url_for('register') }}" enctype="multipart/form-data">
+  <div class="field col-2"><label>Registration no. *</label><input name="registration_no" value="{{ f.get('registration_no','') }}" placeholder="2025CS001" required></div>
+  <div class="field col-2"><label>First name *</label><input name="first_name" value="{{ f.get('first_name','') }}" required></div>
+  <div class="field col-2"><label>Last name *</label><input name="last_name" value="{{ f.get('last_name','') }}" required></div>
+  <div class="field col-3"><label>Email *</label><input type="email" name="email" value="{{ f.get('email','') }}" required></div>
+  <div class="field col-3"><label>Password *</label><div class="pw"><input type="password" name="password" required><button type="button" data-toggle-pw>Show</button></div></div>
+  <div class="field col-3"><label>Phone number *</label><input name="phone" value="{{ f.get('phone','') }}" placeholder="9876543210" required></div>
+  <div class="field col-3"><label>Branch</label><select name="branch"><option value="">Select branch</option>
+    {% for b in ['Computer Engineering','Information Technology','Mechanical Engineering','Civil Engineering','Electrical Engineering','Electronics Engineering'] %}<option {{ 'selected' if f.get('branch') == b }}>{{ b }}</option>{% endfor %}</select></div>
+  <div class="field col-3"><label>CGPA</label><input type="number" step="0.01" min="0" max="10" name="cgpa" value="{{ f.get('cgpa','') }}" placeholder="8.50"></div>
+  <div class="field col-3"><label>Skills</label><input name="skills" value="{{ f.get('skills','') }}" placeholder="Python, Java, SQL"></div>
+  <div class="field"><label>Resume (PDF)</label><input type="file" name="resume" accept=".pdf"><span class="hint">PDF only, up to 10 MB.</span></div>
+  <button class="btn btn-primary btn-lg full">Create account</button>
+</form>
+<p style="text-align:center">Already have an account? <a href="{{ url_for('login') }}"><b>Log in</b></a></p>
+{% endblock %}

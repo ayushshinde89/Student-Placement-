@@ -1,0 +1,13 @@
+{% extends "auth_base.html" %}
+{% block title %}Student login{% endblock %}
+{% block pitch %}Your career starts here.{% endblock %}
+{% block points %}<li>{{ ui.icon('check') }} Browse open jobs</li><li>{{ ui.icon('check') }} Apply in one click</li><li>{{ ui.icon('check') }} Track your selection status</li>{% endblock %}
+{% block form %}
+<div><h1>Welcome back</h1><p class="muted">Log in to your student account.</p></div>
+<form class="form" method="post" action="{{ url_for('login') }}">
+  <div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" value="{{ request.form.get('email','') }}" placeholder="you@example.com" required></div>
+  <div class="field"><label for="password">Password</label><div class="pw"><input id="password" type="password" name="password" required><button type="button" data-toggle-pw>Show</button></div></div>
+  <button class="btn btn-primary btn-lg full">Log in</button>
+</form>
+<p style="text-align:center">Don't have an account? <a href="{{ url_for('register') }}"><b>Register here</b></a></p>
+{% endblock %}

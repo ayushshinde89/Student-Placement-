@@ -1,0 +1,50 @@
+{% extends "app_base.html" %}
+{% block title %}Company dashboard{% endblock %}
+{% block heading %}Company dashboard{% endblock %}
+{% block content %}
+{% set selected = applicants|selectattr(5, 'equalto', 'Selected')|list|length %}
+{% set pending = applicants|selectattr(5, 'equalto', 'Applied')|list|length %}
+<section class="hero">
+  <div><h2>{{ session.company_name }}</h2><p>Manage your job openings and applicants.</p></div>
+  <a class="btn btn-white" href="#post">{{ ui.icon('plus') }} Post a new job</a>
+</section>
+<section class="stats">
+  {{ ui.stat('Job posts', jobs|length, 'briefcase', '', '#jobs') }}
+  {{ ui.stat('Total applicants', applicant_count, 'users', 'blue', '#applicants') }}
+  {{ ui.stat('Awaiting review', pending, 'send', 'amber', '#applicants') }}
+  {{ ui.stat('Selected', selected, 'check', 'green', '#applicants') }}
+</section>
+<section class="card" id="applicants">
+  <div class="card-head"><h3>Applicants</h3>{% if applicants %}<input class="search" type="search" data-filter="#applicants" placeholder="Search name, job, status…" aria-label="Search applicants">{% endif %}</div>
+  {% if applicants %}<div class="table-wrap"><table>
+    <thead><tr><th>Student</th><th>Email</th><th>Job</th><th>Applied on</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>{% for a in applicants %}<tr data-row>
+      <td><div class="cell"><span class="avatar">{{ (a[1] or '?')[:1] }}</span>{{ a[1] }} {{ a[2] }}</div></td><td>{{ a[3] }}</td><td>{{ a[4] }}</td><td>{{ ui.date(a[6]) }}</td><td>{{ ui.badge(a[5]) }}</td>
+      <td>{% if a[5] == 'Applied' %}<div class="actions" style="flex-wrap:nowrap">
+        <form method="post" data-confirm="Select {{ a[1] }} {{ a[2] }}?" action="{{ url_for('company_update_application', application_id=a[0], new_status='Selected') }}"><button class="btn btn-ok btn-sm">Select</button></form>
+        <form method="post" data-confirm="Reject {{ a[1] }} {{ a[2] }}?" action="{{ url_for('company_update_application', application_id=a[0], new_status='Rejected') }}"><button class="btn btn-no btn-sm">Reject</button></form>
+      </div>{% else %}<span class="muted">Done</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>{% else %}{{ ui.empty('users', 'No applicants yet', 'Applications for your jobs will appear here.') }}{% endif %}
+</section>
+<section class="card" id="jobs">
+  <div class="card-head"><h3>Your job posts</h3></div>
+  {% if jobs %}<div class="table-wrap"><table>
+    <thead><tr><th>Job</th><th>Type</th><th>Package</th><th>Min CGPA</th><th>Last date</th><th>Status</th></tr></thead>
+    <tbody>{% for j in jobs %}<tr><td><b>{{ j[1] }}</b></td><td>{{ j[2] }}</td><td>{{ ui.package(j[3]) }}</td><td>{{ j[4] or '—' }}</td><td>{{ ui.date(j[6]) }}</td><td>{{ ui.badge(j[5]) }}</td></tr>{% endfor %}</tbody>
+  </table></div>{% else %}{{ ui.empty('briefcase', 'No jobs posted yet', 'Use the form below to publish your first opening.') }}{% endif %}
+</section>
+<section class="card" id="post">
+  <div class="card-head"><h3>Post a new job</h3></div>
+  <form class="form" method="post" action="{{ url_for('company_create_job') }}">
+    <div class="field col-2"><label>Job title *</label><input name="job_title" required></div>
+    <div class="field col-2"><label>Job type</label><select name="job_type"><option>Full-time</option><option>Internship</option><option>Part-time</option></select></div>
+    <div class="field col-2"><label>Package</label><input name="package" placeholder="6 LPA"></div>
+    <div class="field col-2"><label>Minimum CGPA</label><input type="number" step="0.01" min="0" max="10" name="eligibility_cgpa"></div>
+    <div class="field col-2"><label>Required skills</label><input name="required_skills" placeholder="Python, SQL"></div>
+    <div class="field col-2"><label>Last date</label><input type="date" name="last_date"></div>
+    <div class="field"><label>Job description</label><textarea rows="3" name="job_description"></textarea></div>
+    <div class="full"><button class="btn btn-primary btn-lg">Publish job</button></div>
+  </form>
+</section>
+{% endblock %}

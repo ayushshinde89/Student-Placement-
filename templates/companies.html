@@ -1,0 +1,23 @@
+{% extends "app_base.html" %}
+{% block title %}Companies{% endblock %}
+{% block heading %}Companies{% endblock %}
+{% block content %}
+<div class="card-head" style="margin:0">
+  <p class="muted">Explore companies registered for campus placements.</p>
+  {% if companies %}<input class="search" type="search" data-filter="#companylist" placeholder="Search companies…" aria-label="Search companies">{% endif %}
+</div>
+{% if companies %}
+<div class="grid" id="companylist">
+  {% for c in companies %}
+  <article class="card company" data-row>
+    <div class="row-id"><span class="tile">{{ c[1][:1] }}</span><div><h3>{{ c[1] }}</h3><div class="muted">{{ c[2] or 'Placement opportunity' }}</div></div></div>
+    <div class="meta"><span>{{ ui.icon('money') }} {{ ui.package(c[3]) }}</span><span>{{ ui.icon('pin') }} {{ c[4] or 'Not specified' }}</span><span>{{ ui.icon('cap') }} CGPA {{ c[5] or 'not specified' }}</span></div>
+    {{ ui.chips(c[6]) }}
+    <a class="btn btn-soft" href="{{ url_for('dashboard') }}#joblist">View available jobs</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">{{ ui.empty('building', 'No companies yet', 'Registered companies will appear here.') }}</div>
+{% endif %}
+{% endblock %}

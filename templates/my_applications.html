@@ -1,0 +1,21 @@
+{% extends "app_base.html" %}
+{% block title %}My applications{% endblock %}
+{% block heading %}My applications{% endblock %}
+{% block content %}
+<section class="card" id="apps">
+  <div class="card-head">
+    <div><h3>Application history</h3><span class="muted">{{ applications|length }} total</span></div>
+    {% if applications %}<input class="search" type="search" data-filter="#apps" placeholder="Search company, role, status…" aria-label="Search applications">{% endif %}
+  </div>
+  {% if applications %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Company</th><th>Job title</th><th>Type</th><th>Package</th><th>Applied on</th><th>Status</th></tr></thead>
+    <tbody>{% for a in applications %}
+      <tr data-row><td><div class="cell"><span class="avatar">{{ a[1][:1] }}</span>{{ a[1] }}</div></td><td>{{ a[2] }}</td><td>{{ a[3] or '—' }}</td><td>{{ ui.package(a[4]) }}</td><td>{{ ui.date(a[6]) }}</td><td>{{ ui.badge(a[5]) }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+    {% call ui.empty('file', 'No applications yet', 'Explore available jobs and apply.') %}<a class="btn btn-primary" href="{{ url_for('dashboard') }}">Browse jobs</a>{% endcall %}
+  {% endif %}
+</section>
+{% endblock %}

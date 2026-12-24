@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<div class="landing">
+<nav class="land-nav">
+  <div class="logo"><span class="logo-mark">{{ ui.icon('cap') }}</span> Placement Portal</div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('login') }}">Student login</a>
+    <a class="btn btn-ghost" href="{{ url_for('company_login') }}">Company login</a>
+    <a class="btn btn-ghost" href="{{ url_for('admin_login') }}">Admin</a>
+    <a class="btn btn-ghost" href="/crm/">Lead CRM</a>
+    <a class="btn btn-primary" href="{{ url_for('register') }}">Register</a>
+  </div>
+</nav>
+{{ ui.flashes() }}
+<header class="land-hero">
+  <div>
+    <h1>Student Placement Management System</h1>
+    <p>One platform for students, companies and placement officers.</p>
+    <div class="actions">
+      <a class="btn btn-white btn-lg" href="{{ url_for('register') }}">Get started {{ ui.icon('send') }}</a>
+      <a class="btn btn-glass btn-lg" href="{{ url_for('company_register') }}">Hire from campus</a>
+    </div>
+  </div>
+  <div class="preview" aria-hidden="true">
+    <div class="row-id"><span class="tile">{{ ui.icon('briefcase') }}</span><div><b>Your next opportunity</b><div class="muted">Apply in one click</div></div></div>
+    <div class="row-id"><span class="tile blue">{{ ui.icon('file') }}</span><div><b>Track applications</b><div class="muted">See every status in one place</div></div></div>
+    <div class="row-id"><span class="tile green">{{ ui.icon('check') }}</span><div><b>Get selected</b><div class="muted">Your results on your dashboard</div></div></div>
+  </div>
+</header>
+<section class="section">
+  <h2>Our features</h2>
+  <div class="grid">
+    <div class="card company"><span class="tile">{{ ui.icon('cap') }}</span><h3>Student portal</h3><p class="muted">Register, log in, update your profile and apply for jobs.</p></div>
+    <div class="card company"><span class="tile green">{{ ui.icon('building') }}</span><h3>Company portal</h3><p class="muted">Post jobs, set eligibility and review applicants.</p></div>
+    <div class="card company"><span class="tile amber">{{ ui.icon('users') }}</span><h3>Admin overview</h3><p class="muted">Manage students, companies and applications.</p></div>
+  </div>
+</section>
+<section class="section">
+  <div class="card band">
+    <div><div class="num">500+</div><div class="muted">Students</div></div>
+    <div><div class="num">50+</div><div class="muted">Companies</div></div>
+    <div><div class="num">300+</div><div class="muted">Placed</div></div>
+    <div><div class="num">95%</div><div class="muted">Placement rate</div></div>
+  </div>
+</section>
+<footer>© 2026 Student Placement Management System</footer>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "app_base.html" %}
+{% block title %}Applications{% endblock %}
+{% block heading %}Student applications{% endblock %}
+{% block content %}
+{% set selected = applications|selectattr(4, 'equalto', 'Selected')|list|length %}
+{% set rejected = applications|selectattr(4, 'equalto', 'Rejected')|list|length %}
+<section class="stats">
+  {{ ui.stat('Total', applications|length, 'file') }}
+  {{ ui.stat('Pending', applications|length - selected - rejected, 'send', 'amber') }}
+  {{ ui.stat('Selected', selected, 'check', 'green') }}
+  {{ ui.stat('Rejected', rejected, 'x', 'red') }}
+</section>
+<section class="card" id="apps">
+  <div class="card-head"><h3>All applications</h3>{% if applications %}<input class="search" type="search" data-filter="#apps" placeholder="Search student, company, status…" aria-label="Search applications">{% endif %}</div>
+  {% if applications %}<div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Student</th><th>Company</th><th>Job</th><th>Applied on</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>{% for a in applications %}<tr data-row>
+      <td class="muted">#{{ a[0] }}</td><td><div class="cell"><span class="avatar">{{ (a[1] or '?')[:1] }}</span>{{ a[1] }}</div></td><td>{{ a[2] }}</td><td>{{ a[3] }}</td><td>{{ ui.date(a[5]) }}</td><td>{{ ui.badge(a[4]) }}</td>
+      <td>{% if a[4] == 'Applied' %}<div class="actions" style="flex-wrap:nowrap">
+        <form method="post" data-confirm="Select {{ a[1] }} for {{ a[3] }}?" action="{{ url_for('update_application_status', application_id=a[0], new_status='Selected') }}"><button class="btn btn-ok btn-sm">Select</button></form>
+        <form method="post" data-confirm="Reject {{ a[1] }} for {{ a[3] }}?" action="{{ url_for('update_application_status', application_id=a[0], new_status='Rejected') }}"><button class="btn btn-no btn-sm">Reject</button></form>
+      </div>{% else %}<span class="muted">Done</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>{% else %}{{ ui.empty('file', 'No applications found', 'Students have not applied for any jobs yet.') }}{% endif %}
+</section>
+{% endblock %}

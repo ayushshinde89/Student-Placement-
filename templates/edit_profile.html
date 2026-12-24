@@ -1,0 +1,50 @@
+{% extends "app_base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block heading %}Edit profile{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('edit_profile') }}" enctype="multipart/form-data" class="split">
+  <section class="card">
+    <div class="card-head"><h3>Personal and academic details</h3></div>
+    <div class="form">
+      <div class="field col-3"><label>First name *</label><input name="first_name" value="{{ student[2] or '' }}" required></div>
+      <div class="field col-3"><label>Last name *</label><input name="last_name" value="{{ student[3] or '' }}" required></div>
+      <div class="field col-3"><label>Email *</label><input type="email" name="email" value="{{ student[4] or '' }}" required></div>
+      <div class="field col-3"><label>Phone</label><input name="phone" value="{{ student[5] or '' }}"></div>
+      <div class="field col-3"><label>Branch *</label>
+        {% set branches = ['Computer Engineering','Information Technology','Mechanical Engineering','Civil Engineering','Electrical Engineering','Electronics Engineering'] %}
+        <select name="branch" required><option value="">Select branch</option>
+          {% if student[6] and student[6] not in branches %}<option selected>{{ student[6] }}</option>{% endif %}
+          {% for b in branches %}<option {{ 'selected' if student[6] == b }}>{{ b }}</option>{% endfor %}
+        </select></div>
+      <div class="field col-3"><label>CGPA</label><input type="number" name="cgpa" value="{{ student[7] or '' }}" min="0" max="10" step="0.01"></div>
+      <div class="field"><label>Skills</label><textarea name="skills" rows="3" placeholder="Python, Java, SQL">{{ student[8] or '' }}</textarea><span class="hint">Separate skills with commas.</span></div>
+    </div>
+  </section>
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h3>Profile photo</h3></div>
+      <div class="row-id" style="margin-bottom:12px"><span class="avatar lg" id="photoPreview">{{ (student[2] or 'S')[:1] }}</span><span class="hint">Preview only. Photos are not saved yet.</span></div>
+      <input type="file" name="profile_photo" id="profile_photo" accept=".jpg,.jpeg,.png,.webp">
+    </section>
+    <section class="card">
+      <div class="card-head"><h3>Resume</h3></div>
+      <p class="muted" style="margin-bottom:10px;overflow-wrap:anywhere">{{ student[9] or 'No resume uploaded.' }}</p>
+      <input type="file" name="resume" accept=".pdf"><span class="hint">PDF only.</span>
+    </section>
+    <button class="btn btn-primary btn-lg">Save changes</button>
+    <a class="btn btn-ghost" href="{{ url_for('profile') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('profile_photo').addEventListener('change', function () {
+    if (!this.files[0]) return;
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(this.files[0]);
+    img.alt = 'Selected photo';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%';
+    document.getElementById('photoPreview').replaceChildren(img);
+});
+</script>
+{% endblock %}

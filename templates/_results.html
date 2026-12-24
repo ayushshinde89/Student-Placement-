@@ -1,0 +1,13 @@
+{% if applications %}
+<div class="grid">
+  {% for a in applications %}
+  <article class="card company">
+    <div class="row-id"><span class="tile {{ color }}">{{ a[1][:1] }}</span><div><h3>{{ a[1] }}</h3><div class="muted">{{ a[2] }}</div></div></div>
+    <div class="meta"><span>{{ ui.icon('briefcase') }} {{ a[3] or '—' }}</span><span>{{ ui.icon('money') }} {{ ui.package(a[4]) }}</span><span>{{ ui.icon('calendar') }} Applied {{ ui.date(a[6]) }}</span></div>
+    <div>{{ ui.badge(a[5]) }}</div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">{% call ui.empty(empty_icon, empty_title, empty_text) %}<a class="btn btn-primary" href="{{ url_for('companies') }}">Explore companies</a>{% endcall %}</div>
+{% endif %}

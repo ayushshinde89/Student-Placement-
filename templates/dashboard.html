@@ -1,0 +1,73 @@
+{% extends "app_base.html" %}
+{% block title %}Student dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+{% set filled = [branch, cgpa, skills, resume]|select|list|length %}
+{% set complete = 20 + filled * 20 %}
+<section class="hero">
+  <div><h2>Welcome, {{ student_name }}! 👋</h2><p>Explore opportunities and track your applications.</p></div>
+  <div class="actions"><a class="btn btn-white" href="{{ url_for('companies') }}">Explore companies</a><a class="btn btn-glass" href="{{ url_for('edit_profile') }}">Edit profile</a></div>
+</section>
+
+<section class="stats">
+  {{ ui.stat('Companies', company_count, 'building', '', url_for('companies')) }}
+  {{ ui.stat('Applied jobs', applied_count, 'send', 'blue', url_for('applications')) }}
+  {{ ui.stat('Selected', selected_count, 'check', 'green', url_for('selected_companies')) }}
+  {{ ui.stat('Rejected', rejected_count, 'x', 'red', url_for('rejected_companies')) }}
+</section>
+
+<div class="split">
+  <section class="card" id="joblist">
+    <div class="card-head">
+      <div><h3>Available jobs</h3><span class="muted">{{ jobs|length }} open {{ 'position' if jobs|length == 1 else 'positions' }}</span></div>
+      {% if jobs %}<input class="search" type="search" data-filter="#joblist" placeholder="Search role, company, skill…" aria-label="Search jobs">{% endif %}
+    </div>
+    {% for job in jobs %}
+    <article class="job" data-row>
+      <div class="row-id" style="align-items:flex-start"><span class="tile">{{ job[1][:1] }}</span></div>
+      <div class="job-body">
+        <div class="job-top"><div><h4>{{ job[2] }}</h4><div class="muted">{{ job[1] }}</div></div><span>{% if job[3] %}<span class="badge">{{ job[3] }}</span>{% endif %}</span></div>
+        <div class="meta">
+          <span>{{ ui.icon('money') }} {{ ui.package(job[4]) }}</span>
+          <span>{{ ui.icon('cap') }} Min CGPA {{ job[5] if job[5] is not none else 'none' }}</span>
+          {% if job[8] %}<span>{{ ui.icon('calendar') }} Apply by {{ ui.date(job[8]) }}</span>{% endif %}
+        </div>
+        {% if job[6] %}{{ ui.chips(job[6]) }}{% endif %}
+        <div class="actions">
+          <a class="btn btn-primary btn-sm" href="{{ url_for('apply_job', job_id=job[0]) }}">{{ ui.icon('send') }} Apply now</a>
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('job_details', job_id=job[0]) }}">View details</a>
+        </div>
+      </div>
+    </article>
+    {% else %}
+      {{ ui.empty('briefcase', 'No jobs right now', 'New openings will appear here.') }}
+    {% endfor %}
+  </section>
+
+  <div class="stack">
+    <section class="card">
+      <div class="row-id"><span class="avatar lg">{{ student_name[:1] }}</span>
+        <div style="min-width:0"><h3>{{ student_name }} {{ student[3] }}</h3><div class="muted" style="overflow-wrap:anywhere">{{ email }}</div></div></div>
+      <div class="bar-row" style="margin-top:20px"><div><b>Profile completion</b><b>{{ complete }}%</b></div><div class="bar"><span style="width:{{ complete }}%"></span></div></div>
+      <div class="meta" style="margin-bottom:12px"><span>{{ ui.icon('cap') }} {{ branch or 'Branch not added' }}</span><span>CGPA <b>{{ cgpa or '—' }}</b></span></div>
+      {{ ui.chips(skills) }}
+      <a class="btn btn-soft btn-block" style="margin-top:18px" href="{{ url_for('profile') }}">View profile</a>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h3>Application status</h3></div>
+      {% if applied_count %}
+      {% set s = selected_count * 100 / applied_count %}{% set r = rejected_count * 100 / applied_count %}
+      <div class="donut-wrap">
+        <div class="donut" style="background:conic-gradient(#10a372 0 {{ s }}%,#e0475f 0 {{ s + r }}%,#6d5efc 0 100%)"><div><b>{{ applied_count }}</b><span class="muted">total</span></div></div>
+        <div class="legend">
+          <span><i class="dot" style="background:#10a372"></i>Selected <b>{{ selected_count }}</b></span>
+          <span><i class="dot" style="background:#e0475f"></i>Rejected <b>{{ rejected_count }}</b></span>
+          <span><i class="dot" style="background:#6d5efc"></i>Pending <b>{{ applied_count - selected_count - rejected_count }}</b></span>
+        </div>
+      </div>
+      {% else %}<p class="muted">Apply to a job to see your progress here.</p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "app_base.html" %}
+{% block title %}{{ job[2] }}{% endblock %}
+{% block heading %}Job details{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><h2>{{ job[2] }}</h2><p>{{ job[1] }}{% if job[3] %} · {{ job[3] }}{% endif %}</p></div>
+  {% if job[9] == 'Open' %}<a class="btn btn-white btn-lg" href="{{ url_for('apply_job', job_id=job[0]) }}">{{ ui.icon('send') }} Apply for this job</a>
+  {% else %}<span class="btn btn-glass btn-lg">Applications closed</span>{% endif %}
+</section>
+<section class="stats">
+  {{ ui.stat('Package', ui.package(job[4]), 'money', 'green') }}
+  {{ ui.stat('Minimum CGPA', job[5] if job[5] is not none else '—', 'cap') }}
+  {{ ui.stat('Last date', ui.date(job[8]), 'calendar', 'amber') }}
+</section>
+<div class="split">
+  <section class="card"><div class="card-head"><h3>Job description</h3></div><p style="white-space:pre-line">{{ job[7] or 'No description provided.' }}</p></section>
+  <div class="stack"><section class="card"><div class="card-head"><h3>Required skills</h3></div>{{ ui.chips(job[6]) }}</section>
+  <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">← Back to dashboard</a></div>
+</div>
+{% endblock %}

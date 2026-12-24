@@ -1,0 +1,8 @@
+{% extends "app_base.html" %}
+{% block title %}Selected companies{% endblock %}
+{% block heading %}Selected companies{% endblock %}
+{% block content %}
+<p class="muted">Companies where your application has been selected.</p>
+{% set color, empty_icon, empty_title, empty_text = 'green', 'check', 'No selections yet', 'Selections will appear here.' %}
+{% include "_results.html" %}
+{% endblock %}

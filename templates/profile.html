@@ -1,0 +1,33 @@
+{% extends "app_base.html" %}
+{% block title %}Profile{% endblock %}
+{% block heading %}My profile{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="row-id"><span class="avatar lg">{{ student.first_name[:1] }}{{ student.last_name[:1] }}</span>
+    <div><h2>{{ student.first_name }} {{ student.last_name }}</h2><p>{{ student.email }}</p></div></div>
+  <a class="btn btn-white" href="{{ url_for('edit_profile') }}">Edit profile</a>
+</section>
+<section class="stats">
+  {{ ui.stat('CGPA', student.cgpa or '—', 'cap') }}
+  {{ ui.stat('Placement status', student.status or 'Pending', 'check', 'green') }}
+  {{ ui.stat('Registration no.', student.registration_no, 'file', 'blue') }}
+</section>
+<div class="split">
+  <section class="card">
+    <div class="card-head"><h3>Details</h3></div>
+    <div class="table-wrap"><table><tbody>
+      <tr><td class="muted">Branch</td><td>{{ student.branch or 'Not added' }}</td></tr>
+      <tr><td class="muted">Phone</td><td>{{ student.phone or 'Not added' }}</td></tr>
+      <tr><td class="muted">Email</td><td>{{ student.email }}</td></tr>
+      <tr><td class="muted">Skills</td><td>{{ ui.chips(student.skills) }}</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="card">
+    {% if student.resume %}
+      {% call ui.empty('file', 'Resume', 'Your resume is uploaded.') %}<a class="btn btn-primary" target="_blank" href="{{ url_for('view_resume') }}">View resume</a>{% endcall %}
+    {% else %}
+      {% call ui.empty('file', 'No resume yet', 'Upload a PDF to strengthen your profile.') %}<a class="btn btn-soft" href="{{ url_for('edit_profile') }}">Upload resume</a>{% endcall %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

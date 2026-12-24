@@ -1,0 +1,13 @@
+{% extends "auth_base.html" %}
+{% block title %}Company login{% endblock %}
+{% block pitch %}Find your next great hire.{% endblock %}
+{% block points %}<li>{{ ui.icon('check') }} Publish job openings</li><li>{{ ui.icon('check') }} Review applicants</li><li>{{ ui.icon('check') }} Select or reject in one click</li>{% endblock %}
+{% block form %}
+<div><h1>Company login</h1><p class="muted">Manage your jobs and applicants.</p></div>
+<form class="form" method="post">
+  <div class="field"><label>Company email</label><input type="email" name="email" required></div>
+  <div class="field"><label>Password</label><div class="pw"><input type="password" name="password" required><button type="button" data-toggle-pw>Show</button></div></div>
+  <button class="btn btn-primary btn-lg full">Log in</button>
+</form>
+<p style="text-align:center">New company? <a href="{{ url_for('company_register') }}"><b>Register here</b></a></p>
+{% endblock %}

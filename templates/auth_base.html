@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block body %}
+<div class="auth">
+  <section class="auth-art">
+    <a class="logo" href="{{ url_for('home') }}"><span class="logo-mark">{{ ui.icon('cap') }}</span> Placement Portal</a>
+    <div>
+      <h2>{% block pitch %}{% endblock %}</h2>
+      <ul>{% block points %}{% endblock %}</ul>
+    </div>
+    <div class="foot">Student Placement Management System</div>
+  </section>
+  <section class="auth-main">
+    <div class="auth-box {% block width %}{% endblock %}">
+      {{ ui.flashes() }}
+      {% block form %}{% endblock %}
+      <p style="text-align:center"><a class="muted" href="{{ url_for('home') }}">← Back to home</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

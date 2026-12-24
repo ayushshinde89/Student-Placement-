@@ -1,0 +1,40 @@
+{% extends "app_base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block heading %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><h2>Placement overview</h2><p>Students, companies, jobs and applications at a glance.</p></div>
+  <div class="actions"><a class="btn btn-white" href="{{ url_for('admin_applications') }}">Manage applications</a><a class="btn btn-glass" href="{{ url_for('company_register') }}">Company registration page</a></div>
+</section>
+<section class="stats">
+  {{ ui.stat('Students', student_count, 'users', '', '#students') }}
+  {{ ui.stat('Companies', company_count, 'building', 'green', '#companies') }}
+  {{ ui.stat('Jobs', job_count, 'briefcase', 'amber') }}
+  {{ ui.stat('Applications', application_count, 'file', 'blue', url_for('admin_applications')) }}
+</section>
+<div class="split">
+  <section class="card" id="companies">
+    <div class="card-head"><h3>Registered companies</h3><input class="search" type="search" data-filter="#companies" placeholder="Search…" aria-label="Search companies"></div>
+    {% if companies %}<div class="table-wrap"><table>
+      <thead><tr><th>Company</th><th>Role</th><th>Package</th><th>Location</th></tr></thead>
+      <tbody>{% for c in companies %}<tr data-row><td><div class="cell"><span class="avatar">{{ c[1][:1] }}</span>{{ c[1] }}</div></td><td>{{ c[2] or '—' }}</td><td>{{ ui.package(c[3]) }}</td><td>{{ c[4] or '—' }}</td></tr>{% endfor %}</tbody>
+    </table></div>{% else %}{{ ui.empty('building', 'No companies yet', 'Companies appear once they register.') }}{% endif %}
+  </section>
+  <section class="card">
+    <div class="card-head"><h3>Students by branch</h3></div>
+    {% set branches = [] %}
+    {% for s in students %}{% set _ = branches.append(s[5] or 'Not added') %}{% endfor %}
+    {% for branch in branches|unique %}
+      {% set total = branches|select('equalto', branch)|list|length %}
+      <div class="bar-row"><div><span>{{ branch }}</span><b>{{ total }}</b></div><div class="bar"><span style="width:{{ total * 100 / branches|length }}%"></span></div></div>
+    {% else %}<p class="muted">No students registered yet.</p>{% endfor %}
+  </section>
+</div>
+<section class="card" id="students">
+  <div class="card-head"><h3>Registered students</h3><input class="search" type="search" data-filter="#students" placeholder="Search name, email, branch…" aria-label="Search students"></div>
+  {% if students %}<div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Registration no.</th><th>Email</th><th>Branch</th><th>CGPA</th></tr></thead>
+    <tbody>{% for s in students %}<tr data-row><td><div class="cell"><span class="avatar">{{ (s[2] or '?')[:1] }}</span>{{ s[2] }} {{ s[3] }}</div></td><td>{{ s[1] }}</td><td>{{ s[4] }}</td><td>{{ s[5] or '—' }}</td><td><b>{{ s[6] or '—' }}</b></td></tr>{% endfor %}</tbody>
+  </table></div>{% else %}{{ ui.empty('users', 'No students yet', 'Students appear once they register.') }}{% endif %}
+</section>
+{% endblock %}

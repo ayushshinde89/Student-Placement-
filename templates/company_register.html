@@ -1,0 +1,21 @@
+{% extends "auth_base.html" %}
+{% block title %}Company registration{% endblock %}
+{% block width %}wide{% endblock %}
+{% block pitch %}Hire talent straight from campus.{% endblock %}
+{% block points %}<li>{{ ui.icon('check') }} Create your employer account</li><li>{{ ui.icon('check') }} Set eligibility and skills</li><li>{{ ui.icon('check') }} Manage applicants online</li>{% endblock %}
+{% block form %}
+{% set f = request.form %}
+<div><h1>Company registration</h1><p class="muted">Create your employer account.</p></div>
+<form class="form" method="post">
+  <div class="field col-3"><label>Company name *</label><input name="company_name" value="{{ f.get('company_name','') }}" required></div>
+  <div class="field col-3"><label>Company email *</label><input type="email" name="email" value="{{ f.get('email','') }}" required></div>
+  <div class="field col-3"><label>Password *</label><div class="pw"><input type="password" name="password" minlength="8" required><button type="button" data-toggle-pw>Show</button></div><span class="hint">At least 8 characters.</span></div>
+  <div class="field col-3"><label>Main job role</label><input name="job_role" value="{{ f.get('job_role','') }}"></div>
+  <div class="field col-3"><label>Package</label><input name="package" value="{{ f.get('package','') }}" placeholder="6 LPA"></div>
+  <div class="field col-3"><label>Location</label><input name="location" value="{{ f.get('location','') }}"></div>
+  <div class="field col-3"><label>Minimum CGPA</label><input type="number" step="0.01" min="0" max="10" name="cgpa_required" value="{{ f.get('cgpa_required','') }}"></div>
+  <div class="field col-3"><label>Required skills</label><input name="skills_required" value="{{ f.get('skills_required','') }}"></div>
+  <button class="btn btn-primary btn-lg full">Create company account</button>
+</form>
+<p style="text-align:center">Already registered? <a href="{{ url_for('company_login') }}"><b>Log in</b></a></p>
+{% endblock %}
